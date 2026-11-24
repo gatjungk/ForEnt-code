@@ -1,6 +1,6 @@
 # ForEnt code
 
-Code used to produce the derived files of the ForEnt dataset and to label its entrapments. Every script reads the released dataset folder (the unzipped `common.zip` and `site_N.zip` files, plus `videos/`).
+Code used to produce the derived files of the ForEnt dataset and to label its entrapments. Every script reads the released dataset folder (the unzipped `common.zip`, `site_N.zip` and `videos.zip` files).
 
 Dataset: [doi:10.5281/zenodo.23802853](https://doi.org/10.5281/zenodo.23802853)
 
@@ -29,7 +29,7 @@ Run these per walk, in this order (`<root>` is the dataset folder and `<seq>` a 
 | `gaps.py <root> <seq>` | `gaps.csv` and the `recording` block of `sequence.yaml` |
 | `map.py <root> <seq> --dufomap <dufomap_run> --config <dufomap>/assets/config.toml` | `map.pcd` |
 
-The recorded bags are not released; `bag.py` shows how the released bags were made from them. `agreement.py <root>` prints the agreement between the two annotators over all walks (Cohen's kappa and temporal IoU). `forent.py` contains the functions shared by the scripts. The trajectories (`trajectory.csv`) were made with Leg-KILO and a per-walk pose graph, as described in the dataset README.
+The recorded bags are not released; `bag.py` shows how the released bags were made from them. `agreement.py <root>` prints the agreement between the two annotators over all walks (Cohen's kappa and temporal IoU). `map_agreement.py <root>` prints the agreement between the maps of the two walks of each site, using the map points within 8 m of the trajectory that were hit by at least three scans. `forent.py` contains the functions shared by the scripts. The trajectories (`trajectory.csv`) were made with Leg-KILO and a per-walk pose graph, as described in the dataset README.
 
 ## Labeller
 
@@ -55,6 +55,7 @@ In a new terminal, run `cd ForEnt-code` and `source .venv/bin/activate` first.
 | [SAM 2](https://github.com/facebookresearch/sam2) | 2b90b9f, `sam2.1_hiera_small` | Apache-2.0 |
 | [OWLv2](https://huggingface.co/google/owlv2-base-patch16-ensemble) | `google/owlv2-base-patch16-ensemble` | Apache-2.0 |
 | [Leg-KILO](https://github.com/ouguangjun/Leg-KILO) | f3a5bd2 | MIT |
+| [small_gicp](https://github.com/koide3/small_gicp) | 1.0.1 | MIT |
 
 ## Licence
 
